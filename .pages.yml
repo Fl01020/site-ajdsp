@@ -23,7 +23,7 @@ content:
       - { name: code_postal, label: "Code postal", type: string }
       - { name: adresse, label: "Adresse du siège", type: string, description: "Toujours visible dans les mentions légales (obligatoire)." }
       - { name: afficher_adresse, label: "Afficher aussi l'adresse dans le contact et le pied de page", type: boolean }
-      - { name: communes, label: "Communes desservies", type: string, list: true }
+      - { name: zones, label: "Zones d'intervention", type: string, list: true }
       - { name: bouton_devis, label: "Bouton devis", type: string }
       - { name: bouton_appel, label: "Bouton appel (téléphone)", type: string }
       - { name: bandeau_titre, label: "Bandeau devis · titre", type: string }

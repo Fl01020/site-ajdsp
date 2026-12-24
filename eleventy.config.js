@@ -39,7 +39,7 @@ module.exports = function (eleventyConfig) {
       telephone: r.telephone ? "+33" + r.telephone.replace(/\D/g, "").slice(1) : undefined,
       email: r.email_devis || undefined, vatID: r.tva || undefined,
       address: { "@type": "PostalAddress", streetAddress: r.afficher_adresse ? r.adresse : undefined, postalCode: r.code_postal, addressLocality: r.ville, addressRegion: "Île-de-France", addressCountry: "FR" },
-      areaServed: (r.communes || []).map((c) => ({ "@type": "City", name: c })),
+      areaServed: (r.zones || []).map((z) => ({ "@type": "AdministrativeArea", name: z.replace(/ \(.*/, "") })),
       sameAs: [r.instagram, r.facebook, r.google].filter(Boolean),
     };
     const graphe = [];

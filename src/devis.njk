@@ -37,7 +37,7 @@ eleventyComputed:
 {%- endif %}
     <h2 class="petit">{{ d.zone_titre }}</h2>
     <p>{{ d.zone_texte }}</p>
-    <ul class="communes">{% for c in r.communes %}<li>{{ c }}</li>{% endfor %}</ul>
+    <ul class="communes">{% for c in r.zones %}<li>{{ c }}</li>{% endfor %}</ul>
   </aside>
 </div></section>
 {%- if d.faq.length %}

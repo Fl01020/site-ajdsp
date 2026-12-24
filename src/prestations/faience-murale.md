@@ -8,7 +8,7 @@ photo_texte: "Crédence en carreaux blancs émaillés dans une cuisine verte"
 illustration: true
 ordre: 2
 seo_titre: "Pose de faïence et crédence à Villiers-sur-Marne (94) · AJDSP"
-seo_description: "Pose de faïence en salle de bain, douche et crédence de cuisine à Villiers-sur-Marne et alentour. Étanchéité, coupes soignées, joints. Devis en ligne."
+seo_description: "Pose de faïence en salle de bain, douche et crédence de cuisine dans le 94, le 93, à Paris et une partie du 77. Étanchéité, coupes soignées, joints. Devis en ligne."
 ---
 <h2>Ce que nous réalisons</h2>
 <ul>

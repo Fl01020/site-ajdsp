@@ -12,15 +12,11 @@
   "afficher_adresse": false,
   "code_postal": "94350",
   "ville": "Villiers-sur-Marne",
-  "communes": [
-    "Villiers-sur-Marne",
-    "Bry-sur-Marne",
-    "Champigny-sur-Marne",
-    "Noisy-le-Grand",
-    "Le Plessis-Trévise",
-    "Chennevières-sur-Marne",
-    "Nogent-sur-Marne",
-    "Joinville-le-Pont"
+  "zones": [
+    "Val-de-Marne (94)",
+    "Seine-Saint-Denis (93)",
+    "Paris (75)",
+    "Seine-et-Marne (77), en partie"
   ],
   "bouton_devis": "Demander un devis",
   "bouton_appel": "Appeler",
