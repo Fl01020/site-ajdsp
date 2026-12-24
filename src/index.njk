@@ -1,0 +1,67 @@
+---
+layout: base.njk
+permalink: index.html
+eleventyComputed:
+  seo_titre: "{{ accueil.seo_titre }}"
+  seo_description: "{{ accueil.seo_description }}"
+---
+{%- set a = accueil -%}{%- set r = reglages -%}
+<section class="hero">
+  <div class="mosaique">
+    <div class="titre">
+      <h1>{{ a.titre }}</h1>
+      <p>{{ a.texte }}</p>
+      <div class="cta"><a class="btn" href="devis.html">{{ r.bouton_devis }}</a>{% if r.telephone %}<a class="btn clair" href="tel:{{ r.telephone | tel }}">{{ r.telephone }}</a>{% else %}<a class="btn clair" href="realisations.html">Voir les réalisations</a>{% endif %}</div>
+    </div>
+    <div class="grande">{% photo a.photo, a.photo_texte, "(max-width:900px) 100vw, 58vw", { priority: true } %}</div>
+    <div class="petite">{% photo a.photo_2, a.photo_2_texte, "(max-width:900px) 50vw, 29vw", { widths: [500, 900] } %}</div>
+    <div class="plein" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section><div class="w">
+  <div class="intro"><h2>{{ a.prestations_titre }}</h2><p>{{ a.prestations_texte }}</p></div>
+{% include "tuiles.njk" %}
+</div></section>
+
+<section class="pale"><div class="w">
+  <h2>{{ a.etapes_titre }}</h2>
+  <ol class="etapes">
+{%- for e in a.etapes %}
+    <li><h3>{{ e.titre }}</h3><p>{{ e.texte }}</p></li>
+{%- endfor %}
+  </ol>
+</div></section>
+
+{%- ifAsync realisations.photos.length %}
+<section><div class="w">
+  <div class="intro"><h2>{{ a.realisations_titre }}</h2><p>{{ a.realisations_texte }} <a href="realisations.html">Toutes les réalisations</a></p></div>
+{%- set photos = realisations.photos | debut(3) %}
+{% include "galerie.njk" %}
+</div></section>
+{%- endif %}
+
+<section class="equipe"><div class="w deux">
+  <div class="cadre">{% photo a.equipe_photo, a.equipe_photo_texte, "(max-width:900px) 100vw, 600px", { widths: [600, 1100] } %}</div>
+  <div>
+    <h2>{{ a.equipe_titre }}</h2>
+    <p>{{ a.equipe_texte }}</p>
+    <p><a href="entreprise.html">{{ a.equipe_lien }}</a></p>
+  </div>
+</div></section>
+
+{%- if a.avis.length %}
+<section><div class="w">
+  <h2>{{ a.avis_titre }}</h2>
+  <div class="avis">
+{%- for v in a.avis %}
+    <blockquote><p>{{ v.texte }}</p><footer>{{ v.auteur }}{% if v.detail %}, {{ v.detail }}{% endif %}</footer></blockquote>
+{%- endfor %}
+  </div>
+</div></section>
+{%- endif %}
+
+<section class="pale"><div class="w deux">
+  <div><h2>{{ devis.zone_titre }}</h2><p>{{ devis.zone_texte }}</p></div>
+  <ul class="communes">{% for c in r.communes %}<li>{{ c }}</li>{% endfor %}</ul>
+</div></section>

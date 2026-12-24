@@ -1,0 +1,40 @@
+{
+  "seo_titre": "Carreleur à Villiers-sur-Marne (94) · AJDSP Bâti Rénov",
+  "seo_description": "Carrelage, faïence, salle de bain, peinture et finitions d'intérieur à Villiers-sur-Marne et alentour. Une équipe de 3 personnes. Demandez votre devis en ligne.",
+  "titre": "Carrelage et finitions d'intérieur à Villiers-sur-Marne",
+  "texte": "Une équipe de trois personnes pour vos sols, vos murs et votre salle de bain, de la préparation du support au dernier joint.",
+  "photo": "/img/hero.jpg",
+  "photo_texte": "Salle de bain habillée de pierre claire, avec vasque et douche",
+  "photo_2": "/img/hero-2.jpg",
+  "photo_2_texte": "Main posant un carreau blanc sur la colle",
+  "prestations_titre": "Ce que nous faisons",
+  "prestations_texte": "Le carrelage d'abord, et les finitions qui vont avec, pour garder les mêmes interlocuteurs du début à la fin.",
+  "etapes_titre": "Du premier message à la fin du chantier",
+  "etapes": [
+    {
+      "titre": "Vous décrivez le projet",
+      "texte": "Le formulaire de devis suffit : type de travaux, surface approximative, quelques photos."
+    },
+    {
+      "titre": "Nous venons voir",
+      "texte": "Prise de mesures, état du support, choix des matériaux et des finitions."
+    },
+    {
+      "titre": "Vous recevez un devis écrit",
+      "texte": "Les postes sont détaillés. Les travaux ne commencent qu'après votre accord."
+    },
+    {
+      "titre": "Nous réalisons les travaux",
+      "texte": "Puis nous faisons le tour du chantier ensemble avant de le terminer."
+    }
+  ],
+  "realisations_titre": "Des sols et des murs soignés",
+  "realisations_texte": "",
+  "equipe_titre": "Trois personnes, un même chantier",
+  "equipe_texte": "AJDSP Bâti Rénov est une petite entreprise du bâtiment installée à Villiers-sur-Marne et dirigée par Antonio Pereira. Les personnes qui préparent votre chantier sont celles qui le réalisent.",
+  "equipe_photo": "/img/equipe.jpg",
+  "equipe_photo_texte": "Mains tenant une lisseuse et un couteau à enduire",
+  "equipe_lien": "Découvrir l'entreprise",
+  "avis_titre": "Avis de clients",
+  "avis": []
+}

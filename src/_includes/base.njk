@@ -1,0 +1,121 @@
+{%- set r = reglages -%}
+{%- set nav = [["prestations.html","Prestations"],["realisations.html","Réalisations"],["entreprise.html","L'entreprise"]] -%}
+{%- set here = page.url | replace("/", "") or "index.html" -%}
+{%- set base = r.adresse_site | replace(r/\/+$/, "") -%}
+{%- set nom = r.nom_court + " " + r.nom_complement -%}
+{%- set adresse_page = base + "/" + ("" if here == "index.html" else here) -%}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if env.noindex or hors_index %}
+<meta name="robots" content="noindex{{ ', nofollow' if env.noindex }}">
+{%- endif %}
+<title>{{ seo_titre | attr | safe }}</title>
+<meta name="description" content="{{ seo_description | attr | safe }}">
+<meta name="theme-color" content="#0E4F5C">
+<meta property="og:title" content="{{ seo_titre | attr | safe }}">
+<meta property="og:description" content="{{ seo_description | attr | safe }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="{{ nom }}">
+{%- if base and not hors_index %}
+<meta property="og:url" content="{{ adresse_page }}">
+<meta property="og:image" content="{{ base }}/{% partage accueil.photo %}">
+<link rel="canonical" href="{{ adresse_page }}">
+{%- endif %}
+{%- if here == "404.html" %}
+<base href="{{ env.racine }}">
+{%- endif %}
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/menu.js" defer></script>
+{%- if here == "devis.html" %}
+<script src="js/devis.js" defer></script>
+{%- endif %}
+{%- if not hors_index %}
+<script type="application/ld+json">{{ { r: r, base: base, nom: nom, ici: here, titre: titre, resume: seo_description, prestation: nom_court } | donnees | safe }}</script>
+{%- endif %}
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header>
+  <div class="w">
+    <a class="logo" href="index.html" aria-label="{{ nom }}, accueil">
+{%- ifAsync r.logo %}{% photo r.logo, nom, "200px", { widths: [400], logo: true } %}
+{%- else %}<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><path fill="#0E4F5C" d="M0 0h18v18H0zM20 20h18v18H20z"/><path fill="#9CC3C4" d="M0 20h18v18H0z"/><path fill="#F4B62C" d="M20 0h18v18H20z"/></svg><span><b>{{ r.nom_court }}</b><small>{{ r.nom_complement }}</small></span>{% endif -%}
+    </a>
+    <nav class="nav" aria-label="Menu principal">
+{%- for item in nav %}
+      <a href="{{ item[0] }}"{% if here == item[0] or (item[0] == "prestations.html" and tags and "prestations" in tags) %} aria-current="page"{% endif %}>{{ item[1] }}</a>
+{%- endfor %}
+    </nav>
+{%- if r.telephone %}
+    <a class="telh" href="tel:{{ r.telephone | tel }}">{{ r.telephone }}</a>
+{%- endif %}
+    <a class="btn rdv" href="devis.html">{{ r.bouton_devis }}</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Menu principal">
+        <a href="index.html"{% if here == "index.html" %} aria-current="page"{% endif %}>Accueil</a>
+{%- for item in nav %}
+        <a href="{{ item[0] }}"{% if here == item[0] %} aria-current="page"{% endif %}>{{ item[1] }}</a>
+{%- endfor %}
+        <a href="devis.html"{% if here == "devis.html" %} aria-current="page"{% endif %}>Devis et contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="contenu">
+{{ content | safe }}
+{%- if not sans_bandeau %}
+<section class="appel"><div class="w">
+  <div><h2>{{ r.bandeau_titre }}</h2><p>{{ r.bandeau_texte }}</p></div>
+  <div class="cta"><a class="btn" href="devis.html">{{ r.bouton_devis }}</a>{% if r.telephone %}<a class="btn clair" href="tel:{{ r.telephone | tel }}">{{ r.telephone }}</a>{% endif %}</div>
+</div></section>
+{%- endif %}
+</main>
+<footer>
+  <div class="w">
+    <div>
+      <h2>{{ nom }}</h2>
+      <p>{{ r.metier }}</p>
+      <p>{% if r.afficher_adresse %}{{ r.adresse }}, {% endif %}{{ r.code_postal }} {{ r.ville }}</p>
+{%- if r.telephone %}
+      <p><a href="tel:{{ r.telephone | tel }}">{{ r.telephone }}</a></p>
+{%- endif %}
+{%- if r.horaires %}
+      <p>{{ r.horaires }}</p>
+{%- endif %}
+    </div>
+    <div>
+      <h2>Prestations</h2>
+{%- for p in collections.prestations | trier %}
+      <p><a href="{{ p.url | replace('/', '') }}">{{ p.data.nom_court }}</a></p>
+{%- endfor %}
+    </div>
+    <div>
+      <h2>Le site</h2>
+{%- for item in nav %}
+      <p><a href="{{ item[0] }}">{{ item[1] }}</a></p>
+{%- endfor %}
+      <p><a href="devis.html">Devis et contact</a></p>
+      <p><a href="mentions-legales.html">Mentions légales</a></p>
+{%- for l in [["Instagram", r.instagram], ["Facebook", r.facebook], ["Avis Google", r.google]] %}{% if l[1] %}
+      <p><a href="{{ l[1] }}">{{ l[0] }}</a></p>
+{%- endif %}{% endfor %}
+    </div>
+  </div>
+</footer>
+{%- if here != "devis.html" %}
+<nav class="barre" aria-label="Contact rapide">
+{%- if r.telephone %}
+  <a class="btn trait" href="tel:{{ r.telephone | tel }}">{{ r.bouton_appel }}</a>
+{%- endif %}
+  <a class="btn" href="devis.html">{{ r.bouton_devis }}</a>
+</nav>
+{%- endif %}
+</body>
+</html>

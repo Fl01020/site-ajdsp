@@ -1,0 +1,24 @@
+---
+layout: base.njk
+permalink: mentions-legales.html
+sans_bandeau: true
+eleventyComputed:
+  seo_titre: "{{ mentions.seo_titre }}"
+  seo_description: "{{ mentions.seo_description }}"
+---
+{%- set m = mentions -%}{%- set r = reglages -%}
+<section class="tete"><div class="w"><h1>{{ m.titre }}</h1></div></section>
+<section><div class="w prose">
+<h2>Éditeur du site</h2>
+<p>{{ r.raison_sociale }}, {{ r.forme_juridique }}<br>{{ r.adresse }}, {{ r.code_postal }} {{ r.ville }}<br>{{ r.rcs }}<br>SIRET {{ r.siret }}<br>TVA intracommunautaire {{ r.tva }}{% if r.telephone %}<br>Téléphone : <a href="tel:{{ r.telephone | tel }}">{{ r.telephone }}</a>{% endif %}{% if r.email_devis %}<br>E-mail : <a href="mailto:{{ r.email_devis }}">{{ r.email_devis }}</a>{% endif %}</p>
+<p>Directeur de la publication : {{ r.gerant }}, gérant.</p>
+{%- if r.assurance %}
+<h2>Assurance professionnelle</h2>
+<p>{{ r.assurance }}</p>
+{%- endif %}
+{%- if r.mediateur %}
+<h2>Médiation de la consommation</h2>
+<p>En cas de litige non résolu avec nous, vous pouvez saisir gratuitement le médiateur de la consommation : {{ r.mediateur }}</p>
+{%- endif %}
+{{ m.contenu | safe }}
+</div></section>

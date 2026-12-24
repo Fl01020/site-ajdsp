@@ -1,0 +1,5 @@
+<div class="mur">
+{%- for p in collections.prestations | trier %}
+  <a class="carreau" href="{{ p.url | replace('/', '') }}">{% photo p.data.photo, "", "(max-width:700px) 100vw, 400px", { widths: [500, 900] } %}<span class="txt"><strong>{{ p.data.nom_court }}</strong><span>{{ p.data.resume }}</span></span></a>
+{%- endfor %}
+</div>

@@ -1,0 +1,43 @@
+{
+  "seo_titre": "Demande de devis carrelage et rénovation · AJDSP (94)",
+  "seo_description": "Demandez un devis pour du carrelage, une salle de bain ou des finitions d'intérieur à Villiers-sur-Marne et alentour. Formulaire en ligne, photos acceptées.",
+  "titre": "Demander un devis",
+  "intro": "Plus votre description est précise, plus le devis sera juste.",
+  "aide_description": "Pièce concernée, surface approximative, état actuel, matériaux souhaités…",
+  "delais": [
+    "Dès que possible",
+    "Dans les 3 mois",
+    "Dans plus de 3 mois",
+    "Je me renseigne"
+  ],
+  "bouton": "Envoyer ma demande",
+  "confidentialite": "Vos informations servent uniquement à répondre à votre demande.",
+  "contact_titre": "Nous contacter",
+  "zone_titre": "Où nous intervenons",
+  "zone_texte": "Nous nous déplaçons à Villiers-sur-Marne et dans les communes voisines. Votre commune n'est pas dans la liste ? Posez-nous la question.",
+  "faq_titre": "Questions fréquentes",
+  "faq": [
+    {
+      "question": "Que faut-il indiquer pour obtenir un devis ?",
+      "reponse": "Le type de travaux, la surface approximative, la commune et l'état actuel de la pièce. Des photos aident beaucoup. Une visite permet ensuite de confirmer les mesures."
+    },
+    {
+      "question": "Peut-on poser du carrelage sur un ancien carrelage ?",
+      "reponse": "Souvent, oui, si l'ancien carrelage est bien collé, plan et si la hauteur sous les portes le permet. Sinon, il faut le déposer. Nous le vérifions sur place."
+    },
+    {
+      "question": "Dois-je acheter le carrelage moi-même ?",
+      "reponse": "Les deux solutions existent. Si vous l'achetez, prévoyez une marge pour les coupes et gardez quelques carreaux de réserve. Parlons-en avant votre commande."
+    },
+    {
+      "question": "Quel est le taux de TVA ?",
+      "reponse": "Pour des travaux d'amélioration ou d'entretien dans un logement achevé depuis plus de deux ans, la TVA est en général de 10 %. Le taux qui s'applique à votre projet est indiqué sur le devis."
+    },
+    {
+      "question": "Puis-je rester chez moi pendant les travaux ?",
+      "reponse": "Le plus souvent, oui. Une pièce carrelée ne doit pas être utilisée pendant le séchage de la colle et des joints : nous vous donnons les délais avant de commencer."
+    }
+  ],
+  "merci_titre": "Votre demande est bien partie",
+  "merci_texte": "Merci. Nous lisons votre message et revenons vers vous pour en parler."
+}

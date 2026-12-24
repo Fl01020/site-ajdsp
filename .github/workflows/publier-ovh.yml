@@ -1,0 +1,66 @@
+# Publie le site définitif sur OVH. Se lance à la main : onglet Actions > Publier sur OVH > Run workflow.
+# Retour en arrière : relancer en indiquant une version plus ancienne (numéro de commit ou étiquette).
+# Secrets à créer avant (Settings > Secrets and variables > Actions) : OVH_HOTE, OVH_UTILISATEUR, OVH_MOT_DE_PASSE.
+name: Publier sur OVH
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version à publier (vide = la dernière)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ovh
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node outils/verifier.js definitif
+      - name: Garder une copie de cette version (90 jours)
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-publie
+          path: _site
+          include-hidden-files: true
+          retention-days: 90
+      - name: Envoyer sur OVH (FTP chiffré)
+        env:
+          HOTE: ${{ secrets.OVH_HOTE }}
+          UTILISATEUR: ${{ secrets.OVH_UTILISATEUR }}
+          LFTP_PASSWORD: ${{ secrets.OVH_MOT_DE_PASSE }}
+        run: |
+          test -n "$HOTE" && test -n "$UTILISATEUR" && test -n "$LFTP_PASSWORD" || { echo "Secrets OVH manquants"; exit 1; }
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          # N'efface rien sur le serveur : les anciens fichiers restent.
+          lftp --env-password -u "$UTILISATEUR" "$HOTE" -e "set cmd:fail-exit yes; set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 3; mirror -R --verbose _site/ www/; bye"
+
+  prevenir:
+    # En cas d'échec, ouvre un ticket : GitHub envoie un e-mail au propriétaire du dépôt.
+    needs: [publier]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - run: |
+          gh issue create --repo "$REPO" --title "Le site n'a pas été mis à jour" --body "La dernière modification n'est pas en ligne. L'ancienne version reste visible. Détail : $LIEN"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

@@ -1,0 +1,5 @@
+<div class="galerie">
+{%- for p in photos %}
+  <figure>{% photo p.image, (p.description or p.titre), "(max-width:700px) 100vw, 400px", { widths: [500, 900, 1400] } %}<figcaption><strong>{{ p.titre }}</strong><span>{{ p.categorie }}{% if p.lieu %}, {{ p.lieu }}{% endif %}{% if p.illustration %} · illustration{% endif %}</span></figcaption></figure>
+{%- endfor %}
+</div>

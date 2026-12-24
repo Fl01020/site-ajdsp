@@ -1,0 +1,57 @@
+{
+  "seo_titre": "Réalisations carrelage et rénovation · AJDSP, Villiers-sur-Marne",
+  "seo_description": "Exemples de sols carrelés, faïences, salles de bain et finitions d'intérieur. AJDSP Bâti Rénov, Villiers-sur-Marne (94).",
+  "titre": "Réalisations",
+  "intro": "Sols, murs, salles de bain et finitions.",
+  "note_illustration": "Les images marquées « illustration » montrent des exemples d'ambiance. Elles seront remplacées par des photos de chantiers.",
+  "photos": [
+    {
+      "image": "/img/r1.jpg",
+      "titre": "Sol et douche assortis",
+      "categorie": "Carrelage",
+      "lieu": "",
+      "description": "Douche à l'italienne et sol en grands carreaux clairs",
+      "illustration": true
+    },
+    {
+      "image": "/img/r2.jpg",
+      "titre": "Douche en grand format",
+      "categorie": "Salle de bain",
+      "lieu": "",
+      "description": "Douche aux murs carrelés effet marbre, avec niche",
+      "illustration": true
+    },
+    {
+      "image": "/img/r3.jpg",
+      "titre": "Crédence de cuisine",
+      "categorie": "Faïence",
+      "lieu": "",
+      "description": "Cuisine sombre avec crédence carrelée jusqu'au plafond",
+      "illustration": true
+    },
+    {
+      "image": "/img/r4.jpg",
+      "titre": "Murs repeints",
+      "categorie": "Peinture",
+      "lieu": "",
+      "description": "Pièce vide aux murs vert pâle",
+      "illustration": true
+    },
+    {
+      "image": "/img/r5.jpg",
+      "titre": "Sol à motifs",
+      "categorie": "Carrelage",
+      "lieu": "",
+      "description": "Carreaux posés en losanges beiges, gris et noirs",
+      "illustration": true
+    },
+    {
+      "image": "/img/r6.jpg",
+      "titre": "Parquet",
+      "categorie": "Parquet et sols",
+      "lieu": "",
+      "description": "Pièce lumineuse avec un parquet en bois",
+      "illustration": true
+    }
+  ]
+}

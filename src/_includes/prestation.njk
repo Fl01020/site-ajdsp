@@ -1,0 +1,11 @@
+---
+layout: base.njk
+---
+<section class="tete"><div class="w"><p class="fil"><a href="prestations.html">Prestations</a> › {{ nom_court }}</p><h1>{{ titre }}</h1><p>{{ intro }}</p></div></section>
+<section><div class="w deux">
+  <div class="prose">{{ content | safe }}</div>
+  <div class="colle"><figure class="cadre">{% photo photo, photo_texte, "(max-width:900px) 100vw, 600px", { widths: [600, 1100], priority: true } %}{% if illustration %}<figcaption>Photo d'illustration</figcaption>{% endif %}</figure></div>
+</div></section>
+<section class="pale"><div class="w"><h2 class="petit">Autres prestations</h2>
+  <ul class="communes liens">{% for p in collections.prestations | trier %}{% if p.url != page.url %}<li><a href="{{ p.url | replace('/', '') }}">{{ p.data.nom_court }}</a></li>{% endif %}{% endfor %}</ul>
+</div></section>

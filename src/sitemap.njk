@@ -1,0 +1,10 @@
+---
+eleventyExcludeFromCollections: true
+---
+{%- set base = reglages.adresse_site | replace(r/\/+$/, "") -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in collections.all %}{% if p.url and (p.url == "/" or p.url.endsWith(".html")) and not p.data.hors_index %}
+  <url><loc>{{ base }}/{{ "" if p.url == "/" else p.url | replace("/", "") }}</loc></url>
+{%- endif %}{% endfor %}
+</urlset>

@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: prestations.html
+eleventyComputed:
+  seo_titre: "{{ prestations.seo_titre }}"
+  seo_description: "{{ prestations.seo_description }}"
+---
+<section class="tete"><div class="w"><h1>{{ prestations.titre }}</h1><p>{{ prestations.intro }}</p></div></section>
+<section><div class="w">
+{% include "tuiles.njk" %}
+</div></section>

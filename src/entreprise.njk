@@ -1,0 +1,23 @@
+---
+layout: base.njk
+permalink: entreprise.html
+eleventyComputed:
+  seo_titre: "{{ entreprise.seo_titre }}"
+  seo_description: "{{ entreprise.seo_description }}"
+---
+{%- set e = entreprise -%}
+<section class="tete"><div class="w"><h1>{{ e.titre }}</h1><p>{{ e.intro }}</p></div></section>
+<section><div class="w deux">
+  <div>
+    <div class="prose">{{ e.presentation | safe }}</div>
+    <h2 class="petit">{{ e.infos_titre }}</h2>
+    <dl class="fiche">{% for x in e.infos %}<div><dt>{{ x.libelle }}</dt><dd>{{ x.texte }}</dd></div>{% endfor %}{% if reglages.assurance %}<div><dt>Assurance</dt><dd>{{ reglages.assurance }}</dd></div>{% endif %}</dl>
+  </div>
+  <div>
+    <div class="cadre">{% photo e.photo, e.photo_texte, "(max-width:900px) 100vw, 600px", { widths: [600, 1100] } %}</div>
+  </div>
+</div></section>
+<section class="pale"><div class="w">
+  <h2>{{ e.points_titre }}</h2>
+  <div class="trois">{% for p in e.points %}<div><h3>{{ p.titre }}</h3><p>{{ p.texte }}</p></div>{% endfor %}</div>
+</div></section>

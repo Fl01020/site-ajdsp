@@ -1,0 +1,43 @@
+{
+  "seo_titre": "L'entreprise · AJDSP Bâti Rénov, artisans à Villiers-sur-Marne",
+  "seo_description": "AJDSP Bâti Rénov : entreprise du bâtiment de 3 personnes dirigée par Antonio Pereira à Villiers-sur-Marne (94). Carrelage et finitions d'intérieur.",
+  "titre": "L'entreprise",
+  "intro": "Une petite équipe du bâtiment, à Villiers-sur-Marne depuis 2021.",
+  "photo": "/img/equipe.jpg",
+  "photo_texte": "Mains tenant une lisseuse et un couteau à enduire",
+  "presentation": "<h2>Qui nous sommes</h2>\n<p>AJDSP Bâti Rénov a été créée en octobre 2021 à Villiers-sur-Marne. Antonio Pereira en est le gérant. L'équipe compte trois personnes.</p>\n<p>Nous posons du carrelage et de la faïence, et nous réalisons les finitions d'intérieur : peinture, cloisons, sols. Pour une salle de bain ou une pièce complète, cela vous évite de coordonner plusieurs entreprises.</p>",
+  "points_titre": "Notre façon de travailler",
+  "points": [
+    {
+      "titre": "Le support d'abord",
+      "texte": "Un carrelage tient si ce qu'il y a dessous est plan, sec et solide. Nous le vérifions avant de poser."
+    },
+    {
+      "titre": "Un plan de pose",
+      "texte": "L'emplacement des coupes et des joints se décide avec vous, avant le premier carreau."
+    },
+    {
+      "titre": "Un chantier protégé",
+      "texte": "Protection des passages et des meubles, nettoyage en fin de travaux."
+    }
+  ],
+  "infos_titre": "L'entreprise en bref",
+  "infos": [
+    {
+      "libelle": "Création",
+      "texte": "Octobre 2021"
+    },
+    {
+      "libelle": "Gérant",
+      "texte": "Antonio Pereira"
+    },
+    {
+      "libelle": "Équipe",
+      "texte": "3 personnes"
+    },
+    {
+      "libelle": "Métier",
+      "texte": "Carrelage et finitions d'intérieur"
+    }
+  ]
+}
