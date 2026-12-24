@@ -1,5 +1,7 @@
 {%- set r = reglages -%}
-{%- set nav = [["prestations.html","Prestations"],["realisations.html","Réalisations"],["entreprise.html","L'entreprise"]] -%}
+{%- set nav = [["prestations.html","Prestations"]] -%}
+{%- if vitrine.visible %}{% set nav = nav.concat([["realisations.html","Réalisations"]]) %}{% endif -%}
+{%- set nav = nav.concat([["zone-intervention.html","Zone"],["conseils.html","Conseils"],["entreprise.html","L'entreprise"]]) -%}
 {%- set here = page.url | replace("/", "") or "index.html" -%}
 {%- set base = r.adresse_site | replace(r/\/+$/, "") -%}
 {%- set nom = r.nom_court + " " + r.nom_complement -%}
@@ -23,6 +25,9 @@
 {%- if base and not hors_index %}
 <meta property="og:url" content="{{ adresse_page }}">
 <meta property="og:image" content="{{ base }}/{% partage accueil.photo %}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:alt" content="{{ accueil.photo_texte | attr | safe }}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{{ adresse_page }}">
 {%- endif %}
 {%- if here == "404.html" %}
@@ -36,20 +41,20 @@
 <script src="js/devis.js" defer></script>
 {%- endif %}
 {%- if not hors_index %}
-<script type="application/ld+json">{{ { r: r, base: base, nom: nom, ici: here, titre: titre, resume: seo_description, prestation: nom_court } | donnees | safe }}</script>
+<script type="application/ld+json">{{ { r: r, base: base, nom: nom, ici: here, type: type_page, titre: titre or titre_page or seo_titre, resume: seo_description, court: nom_court, date: page.date, zone: zone, prestations: collections.prestations } | donnees | safe }}</script>
 {%- endif %}
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header>
   <div class="w">
-    <a class="logo" href="index.html" aria-label="{{ nom }}, accueil">
+    <a class="logo" href="./" aria-label="{{ nom }}, accueil">
 {%- ifAsync r.logo %}{% photo r.logo, nom, "200px", { widths: [400], logo: true } %}
-{%- else %}<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><path fill="#0E4F5C" d="M0 0h18v18H0zM20 20h18v18H20z"/><path fill="#9CC3C4" d="M0 20h18v18H0z"/><path fill="#F4B62C" d="M20 0h18v18H20z"/></svg><span><b>{{ r.nom_court }}</b><small>{{ r.nom_complement }}</small></span>{% endif -%}
+{%- else %}<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><path fill="#0E4F5C" d="M0 0h18v18H0zM20 20h18v18H20z"/><path fill="#9CC3C4" d="M0 20h18v18H0z"/><path fill="#F4B62C" d="M20 0h18v18H20z"/></svg><span><b>{{ r.nom_court }}</b> <small>{{ r.nom_complement }}</small></span>{% endif -%}
     </a>
     <nav class="nav" aria-label="Menu principal">
 {%- for item in nav %}
-      <a href="{{ item[0] }}"{% if here == item[0] or (item[0] == "prestations.html" and tags and "prestations" in tags) %} aria-current="page"{% endif %}>{{ item[1] }}</a>
+      <a href="{{ item[0] }}"{% if here == item[0] or (tags and item[0] == tags + ".html") or (tags == "chantiers" and item[0] == "realisations.html") %} aria-current="page"{% endif %}>{{ item[1] }}</a>
 {%- endfor %}
     </nav>
 {%- if r.telephone %}
@@ -59,7 +64,7 @@
     <details class="menu">
       <summary>Menu</summary>
       <nav aria-label="Menu principal">
-        <a href="index.html"{% if here == "index.html" %} aria-current="page"{% endif %}>Accueil</a>
+        <a href="./"{% if here == "index.html" %} aria-current="page"{% endif %}>Accueil</a>
 {%- for item in nav %}
         <a href="{{ item[0] }}"{% if here == item[0] %} aria-current="page"{% endif %}>{{ item[1] }}</a>
 {%- endfor %}
@@ -73,7 +78,7 @@
 {%- if not sans_bandeau %}
 <section class="appel"><div class="w">
   <div><h2>{{ r.bandeau_titre }}</h2><p>{{ r.bandeau_texte }}</p></div>
-  <div class="cta"><a class="btn" href="devis.html">{{ r.bouton_devis }}</a>{% if r.telephone %}<a class="btn clair" href="tel:{{ r.telephone | tel }}">{{ r.telephone }}</a>{% endif %}</div>
+  <div class="cta"><a class="btn" href="devis.html{% if type_page == "prestation" %}?travaux={{ nom_court | urlencode }}{% endif %}">{{ r.bouton_devis }}</a>{% if r.telephone %}<a class="btn clair" href="tel:{{ r.telephone | tel }}">{{ r.telephone }}</a>{% else %}<a class="btn clair" href="devis.html?demande=rappel">{{ r.bouton_rappel }}</a>{% endif %}</div>
 </div></section>
 {%- endif %}
 </main>
@@ -113,6 +118,8 @@
 <nav class="barre" aria-label="Contact rapide">
 {%- if r.telephone %}
   <a class="btn trait" href="tel:{{ r.telephone | tel }}">{{ r.bouton_appel }}</a>
+{%- else %}
+  <a class="btn trait" href="devis.html?demande=rappel">{{ r.bouton_rappel }}</a>
 {%- endif %}
   <a class="btn" href="devis.html">{{ r.bouton_devis }}</a>
 </nav>

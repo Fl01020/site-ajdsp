@@ -1,8 +1,8 @@
 {
   "seo_titre": "Carreleur à Villiers-sur-Marne (94) · AJDSP Bâti Rénov",
   "seo_description": "Carrelage, faïence, salle de bain et finitions d'intérieur dans le 94, le 93, à Paris et une partie du 77. Une équipe de 3 personnes. Devis en ligne.",
-  "titre": "Carrelage et finitions d'intérieur à Villiers-sur-Marne",
-  "texte": "Une équipe de trois personnes pour vos sols, vos murs et votre salle de bain, de la préparation du support au dernier joint.",
+  "titre": "Carreleur à Villiers-sur-Marne",
+  "texte": "Carrelage, faïence, salle de bain et finitions d'intérieur : une équipe de trois personnes s'occupe de vos sols et de vos murs, de la préparation du support au dernier joint.",
   "photo": "/img/hero.jpg",
   "photo_texte": "Salle de bain habillée de pierre claire, avec vasque et douche",
   "photo_2": "/img/hero-2.jpg",
@@ -12,8 +12,8 @@
   "etapes_titre": "Du premier message à la fin du chantier",
   "etapes": [
     {
-      "titre": "Vous décrivez le projet",
-      "texte": "Le formulaire de devis suffit : type de travaux, surface approximative, quelques photos."
+      "titre": "Vous nous contactez",
+      "texte": "Votre nom, un numéro et la commune suffisent. Vous pouvez aussi décrire le projet et joindre des photos."
     },
     {
       "titre": "Nous venons voir",
@@ -36,5 +36,8 @@
   "equipe_photo_texte": "Mains tenant une lisseuse et un couteau à enduire",
   "equipe_lien": "Découvrir l'entreprise",
   "avis_titre": "Avis de clients",
-  "avis": []
+  "avis": [],
+  "equipe_illustration": true,
+  "conseils_titre": "Conseils avant de commencer",
+  "conseils_texte": "Les questions à se poser avant de choisir un carreau ou de comparer des devis."
 }

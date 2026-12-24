@@ -1,5 +1,6 @@
 ---
 layout: base.njk
+titre_page: "Devis et contact"
 permalink: devis.html
 sans_bandeau: true
 eleventyComputed:
@@ -7,19 +8,29 @@ eleventyComputed:
   seo_description: "{{ devis.seo_description }}"
 ---
 {%- set d = devis -%}{%- set r = reglages -%}
-<section class="tete"><div class="w"><h1>{{ d.titre }}</h1><p>{{ d.intro }}</p></div></section>
+<section class="tete"><div class="w"><h1>{{ d.titre }}</h1><p>{{ d.intro }}</p>{% include "reperes.njk" %}{% if r.telephone %}<p class="telmobile">{{ d.appel_texte }} <a href="tel:{{ r.telephone | tel }}">{{ r.telephone }}</a></p>{% endif %}</div></section>
 <section><div class="w formzone">
   <form action="envoi-devis.php" method="post" enctype="multipart/form-data">
+    <fieldset class="choix"><legend>{{ d.demande_titre }}</legend>
+{%- for c in [["rappel", d.choix_rappel], ["visite", d.choix_visite], ["devis", d.choix_devis]] %}
+      <label><input type="radio" name="demande" value="{{ c[1] }}" data-cle="{{ c[0] }}" required><span>{{ c[1] }}</span></label>
+{%- endfor %}
+    </fieldset>
     <div class="paire">
       <p><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" maxlength="100" required></p>
       <p><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength="30" required></p>
-      <p><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></p>
       <p><label for="commune">Commune du chantier</label><input id="commune" name="commune" autocomplete="address-level2" maxlength="100" required></p>
-      <p><label for="travaux">Type de travaux</label><select id="travaux" name="travaux">{% for p in collections.prestations | trier %}<option>{{ p.data.nom_court }}</option>{% endfor %}<option>Plusieurs travaux</option><option>Autre</option></select></p>
-      <p><label for="delai">Délai souhaité</label><select id="delai" name="delai">{% for x in d.delais %}<option>{{ x }}</option>{% endfor %}</select></p>
+      <p><label for="travaux">Type de travaux</label><select id="travaux" name="travaux"><option value="">À choisir</option>{% for p in collections.prestations | trier %}<option>{{ p.data.nom_court }}</option>{% endfor %}<option>Plusieurs travaux</option><option>Autre</option></select></p>
+      <p><label for="moment">Quand vous joindre ?</label><select id="moment" name="moment"><option value="">Peu importe</option>{% for x in d.moments %}<option>{{ x }}</option>{% endfor %}</select></p>
     </div>
-    <p><label for="description">Votre projet</label><span class="aide" id="desc-aide">{{ d.aide_description }}</span><textarea id="description" name="description" rows="6" maxlength="5000" aria-describedby="desc-aide" required></textarea></p>
-    <p><label for="photos">Photos (facultatif)</label><span class="aide" id="photos-aide" role="status">3 photos au maximum, 2 Mo chacune.</span><input id="photos" name="photos[]" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photos-aide"></p>
+    <details class="plus"><summary>{{ d.details_titre }}</summary>
+      <div class="paire">
+        <p><label for="delai">Délai souhaité</label><select id="delai" name="delai"><option value="">À choisir</option>{% for x in d.delais %}<option>{{ x }}</option>{% endfor %}</select></p>
+        <p><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200"></p>
+      </div>
+      <p><label for="description">Votre projet</label><span class="aide" id="desc-aide">{{ d.aide_description }}</span><textarea id="description" name="description" rows="5" maxlength="5000" aria-describedby="desc-aide"></textarea></p>
+      <p><label for="photos">Photos</label><span class="aide" id="photos-aide" role="status">3 photos au maximum, 2 Mo chacune.</span><input id="photos" name="photos[]" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photos-aide"></p>
+    </details>
     <p class="piege" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></p>
 {%- if env.noindex or not r.email_devis or not r.adresse_site %}
     <p class="avertir">Version de test : l'envoi sera actif sur le site en ligne.</p>
@@ -38,6 +49,7 @@ eleventyComputed:
     <h2 class="petit">{{ d.zone_titre }}</h2>
     <p>{{ d.zone_texte }}</p>
     <ul class="communes">{% for c in r.zones %}<li>{{ c }}</li>{% endfor %}</ul>
+    <p><a href="zone-intervention.html">Voir les communes</a></p>
   </aside>
 </div></section>
 {%- if d.faq.length %}

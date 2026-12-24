@@ -1,3 +1,16 @@
+// Reprend le choix fait sur la page précédente (devis.html?demande=rappel&travaux=Peinture) et ouvre les détails pour un devis.
+(function () {
+  var q = new URLSearchParams(location.search), plus = document.querySelector("details.plus"), travaux = document.getElementById("travaux");
+  var choix = Array.prototype.slice.call(document.querySelectorAll("input[name=demande]"));
+  choix.forEach(function (c) {
+    if (c.dataset.cle === q.get("demande")) c.checked = true;
+    c.addEventListener("change", function () { if (c.checked && c.dataset.cle === "devis") plus.open = true; });
+  });
+  var voulu = q.get("travaux");
+  if (voulu && Array.prototype.some.call(travaux.options, function (o) { return o.value === voulu; })) travaux.value = voulu;
+  // Un champ refusé par le navigateur doit être visible.
+  plus.addEventListener("invalid", function () { plus.open = true; }, true);
+})();
 // Formulaire de devis : réduit les photos du téléphone avant l'envoi. Sans ce fichier, le formulaire marche quand même.
 (function () {
   var champ = document.getElementById("photos");

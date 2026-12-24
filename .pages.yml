@@ -15,6 +15,9 @@ content:
       - { name: telephone, label: "Téléphone", type: string, description: "Format 06 12 34 56 78. Vide : les boutons d'appel sont masqués." }
       - { name: email_devis, label: "E-mail qui reçoit les demandes de devis", type: string, description: "Obligatoire avant la mise en ligne sur OVH." }
       - { name: horaires, label: "Horaires ou disponibilités", type: string, description: "Vide : rien ne s'affiche." }
+      - { name: delai_reponse, label: "Délai de réponse", type: string, description: "Ex. Réponse sous 48 h. À remplir seulement s'il est tenu. Vide : rien ne s'affiche." }
+      - { name: devis_gratuit, label: "Afficher « Devis gratuit »", type: boolean, description: "À cocher seulement si c'est vrai pour tous les devis." }
+      - { name: reperes, label: "Repères sous les boutons", type: string, list: true, description: "3 au maximum. « Assurance décennale » s'ajoute seul quand elle est renseignée plus bas." }
       - { name: nom_court, label: "Nom (en grand)", type: string, required: true }
       - { name: nom_complement, label: "Nom (complément)", type: string }
       - { name: metier, label: "Métier", type: string }
@@ -25,6 +28,7 @@ content:
       - { name: afficher_adresse, label: "Afficher aussi l'adresse dans le contact et le pied de page", type: boolean }
       - { name: zones, label: "Zones d'intervention", type: string, list: true }
       - { name: bouton_devis, label: "Bouton devis", type: string }
+      - { name: bouton_rappel, label: "Bouton rappel (affiché sans téléphone)", type: string }
       - { name: bouton_appel, label: "Bouton appel (téléphone)", type: string }
       - { name: bandeau_titre, label: "Bandeau devis · titre", type: string }
       - { name: bandeau_texte, label: "Bandeau devis · texte", type: text }
@@ -75,6 +79,9 @@ content:
           - { name: equipe_texte, label: "Équipe · texte", type: text }
           - { name: equipe_photo, label: "Équipe · photo", type: image }
           - { name: equipe_photo_texte, label: "Équipe · photo · description (accessibilité)", type: string }
+          - { name: equipe_illustration, label: "Équipe · photo d'illustration (à décocher pour une vraie photo)", type: boolean }
+          - { name: conseils_titre, label: "Conseils · titre", type: string }
+          - { name: conseils_texte, label: "Conseils · texte", type: text }
           - { name: equipe_lien, label: "Équipe · texte du lien", type: string }
           - { name: avis_titre, label: "Avis · titre", type: string }
           - name: avis
@@ -102,7 +109,8 @@ content:
         path: src/_data/realisations.json
         fields:
           - name: photos
-            label: "Photos (les 3 premières sont sur l'accueil)"
+            label: "Photos"
+            description: "La page Réalisations et son bloc d'accueil apparaissent dès que 3 vraies photos ou chantiers sont en ligne. Les photos d'illustration ne sont pas montrées."
             type: object
             list: { collapsible: { collapsed: true, summary: "{titre}" } }
             fields:
@@ -116,7 +124,6 @@ content:
           - { name: seo_description, label: "Description Google", type: text, description: "155 caractères environ" }
           - { name: titre, label: "Titre", type: string }
           - { name: intro, label: "Introduction", type: text }
-          - { name: note_illustration, label: "Note sur les photos d'illustration", type: text }
 
       - name: entreprise
         label: "L'entreprise"
@@ -129,6 +136,7 @@ content:
           - { name: intro, label: "Introduction", type: text }
           - { name: photo, label: "Photo", type: image }
           - { name: photo_texte, label: "Photo · description (accessibilité)", type: string }
+          - { name: illustration, label: "Photo d'illustration (à décocher pour une vraie photo)", type: boolean }
           - { name: presentation, label: "Présentation", type: rich-text, options: { format: html, media: false } }
           - { name: points_titre, label: "Façon de travailler · titre", type: string }
           - name: points
@@ -156,6 +164,13 @@ content:
           - { name: seo_description, label: "Description Google", type: text, description: "155 caractères environ" }
           - { name: titre, label: "Titre", type: string }
           - { name: intro, label: "Introduction", type: text }
+          - { name: demande_titre, label: "Question sur la demande", type: string }
+          - { name: choix_rappel, label: "Choix 1 (rappel)", type: string }
+          - { name: choix_visite, label: "Choix 2 (visite)", type: string }
+          - { name: choix_devis, label: "Choix 3 (devis)", type: string }
+          - { name: moments, label: "Moments pour rappeler", type: string, list: true }
+          - { name: details_titre, label: "Partie facultative · titre", type: string }
+          - { name: appel_texte, label: "Texte avant le téléphone (mobile)", type: string }
           - { name: aide_description, label: "Aide sous « Votre projet »", type: string }
           - { name: delais, label: "Choix de délais", type: string, list: true }
           - { name: bouton, label: "Texte du bouton", type: string }
@@ -173,6 +188,37 @@ content:
               - { name: reponse, label: "Réponse", type: text }
           - { name: merci_titre, label: "Page de remerciement · titre", type: string }
           - { name: merci_texte, label: "Page de remerciement · texte", type: text }
+
+      - name: zone
+        label: "Zone d'intervention"
+        type: file
+        path: src/_data/zone.json
+        fields:
+          - { name: seo_titre, label: "Titre Google", type: string, description: "60 caractères environ" }
+          - { name: seo_description, label: "Description Google", type: text, description: "155 caractères environ" }
+          - { name: titre, label: "Titre", type: string }
+          - { name: intro, label: "Introduction", type: text }
+          - name: groupes
+            label: "Secteurs"
+            description: "Les premières communes des deux premiers secteurs sont aussi sur l'accueil."
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{titre}" } }
+            fields:
+              - { name: titre, label: "Titre", type: string }
+              - { name: texte, label: "Texte", type: text }
+              - { name: communes, label: "Communes", type: string, list: true }
+          - { name: infos_titre, label: "Texte du bas · titre", type: string }
+          - { name: infos, label: "Texte du bas", type: rich-text, options: { format: html, media: false } }
+
+      - name: conseils
+        label: "Conseils (page de synthèse)"
+        type: file
+        path: src/_data/conseils.json
+        fields:
+          - { name: seo_titre, label: "Titre Google", type: string, description: "60 caractères environ" }
+          - { name: seo_description, label: "Description Google", type: text, description: "155 caractères environ" }
+          - { name: titre, label: "Titre", type: string }
+          - { name: intro, label: "Introduction", type: text }
 
       - name: mentions
         label: "Mentions légales"
@@ -206,4 +252,60 @@ content:
       - { name: ordre, label: "Ordre d'affichage", type: number }
       - { name: seo_titre, label: "Titre Google", type: string, description: "60 caractères environ" }
       - { name: seo_description, label: "Description Google", type: text, description: "155 caractères environ" }
+      - name: faq
+        label: "Questions fréquentes"
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{question}" } }
+        fields:
+          - { name: question, label: "Question", type: string }
+          - { name: reponse, label: "Réponse", type: text }
+      - { name: body, label: "Contenu", type: rich-text, options: { format: html, media: false } }
+
+  - name: conseils_detail
+    label: "Articles de conseils"
+    type: collection
+    path: src/conseils
+    exclude: [conseils.11tydata.js]
+    filename: "{fields.titre}.md"
+    view:
+      fields: [titre, ordre]
+      primary: titre
+      sort: [ordre, titre]
+      default: { sort: ordre, order: asc }
+    fields:
+      - { name: titre, label: "Titre de la page", type: string, required: true }
+      - { name: resume, label: "Résumé", type: text }
+      - { name: date, label: "Date de publication", type: date }
+      - { name: prestation, label: "Prestation liée", type: select, options: { values: ["Carrelage de sol", "Faïence et crédence", "Salle de bain", "Peinture", "Cloisons et plafonds", "Parquet et sols"] } }
+      - { name: ordre, label: "Ordre d'affichage", type: number }
+      - { name: seo_titre, label: "Titre Google", type: string, required: true, description: "60 caractères environ" }
+      - { name: seo_description, label: "Description Google", type: text, required: true, description: "155 caractères environ" }
+      - { name: body, label: "Contenu", type: rich-text, options: { format: html, media: false } }
+
+  - name: chantiers
+    label: "Chantiers (une page par vrai chantier)"
+    type: collection
+    path: src/chantiers
+    exclude: [chantiers.11tydata.js]
+    filename: "{fields.titre}.md"
+    view:
+      fields: [titre, ordre]
+      primary: titre
+      sort: [ordre, titre]
+      default: { sort: ordre, order: asc }
+    fields:
+      - { name: titre, label: "Titre de la page", type: string, required: true }
+      - { name: resume, label: "Résumé", type: text }
+      - { name: lieu, label: "Commune", type: string }
+      - { name: prestation, label: "Prestation liée", type: select, options: { values: ["Carrelage de sol", "Faïence et crédence", "Salle de bain", "Peinture", "Cloisons et plafonds", "Parquet et sols"] } }
+      - name: photos
+        label: "Photos du chantier"
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{description}" } }
+        fields:
+          - { name: image, label: "Photo", type: image, required: true }
+          - { name: description, label: "Description (accessibilité)", type: string }
+      - { name: ordre, label: "Ordre d'affichage", type: number }
+      - { name: seo_titre, label: "Titre Google", type: string, required: true, description: "60 caractères environ" }
+      - { name: seo_description, label: "Description Google", type: text, required: true, description: "155 caractères environ" }
       - { name: body, label: "Contenu", type: rich-text, options: { format: html, media: false } }

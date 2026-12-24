@@ -1,0 +1,6 @@
+<ul class="reperes">
+{%- if reglages.delai_reponse %}<li>{{ reglages.delai_reponse }}</li>{% endif %}
+{%- if reglages.devis_gratuit %}<li>Devis gratuit</li>{% endif %}
+{%- if reglages.assurance %}<li>Assurance décennale</li>{% endif %}
+{%- for x in reglages.reperes %}<li>{{ x }}</li>{% endfor %}
+</ul>

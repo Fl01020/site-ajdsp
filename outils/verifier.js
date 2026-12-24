@@ -20,7 +20,7 @@ for (const p of pages) {
   for (const m of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const u = m[1].replace(/&amp;/g, "&");
     if (/^(https?:|tel:|mailto:|#|\/)/.test(u)) continue;
-    const [f, ancre] = u.split("#");
+    const [f, ancre] = u.replace(/\?[^#]*/, "").split("#");
     if (!fs.existsSync(path.join(S, decodeURIComponent(f)))) erreurs.push(`${p} : fichier introuvable ${u}`);
     else if (ancre && html[f] && !html[f].includes(`id="${ancre}"`)) erreurs.push(`${p} : ancre introuvable ${u}`);
   }

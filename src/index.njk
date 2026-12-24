@@ -11,7 +11,8 @@ eleventyComputed:
     <div class="titre">
       <h1>{{ a.titre }}</h1>
       <p>{{ a.texte }}</p>
-      <div class="cta"><a class="btn" href="devis.html">{{ r.bouton_devis }}</a>{% if r.telephone %}<a class="btn clair" href="tel:{{ r.telephone | tel }}">{{ r.telephone }}</a>{% else %}<a class="btn clair" href="realisations.html">Voir les réalisations</a>{% endif %}</div>
+      <div class="cta"><a class="btn" href="devis.html">{{ r.bouton_devis }}</a>{% if r.telephone %}<a class="btn clair" href="tel:{{ r.telephone | tel }}">{{ r.telephone }}</a>{% else %}<a class="btn clair" href="devis.html?demande=rappel">{{ r.bouton_rappel }}</a>{% endif %}</div>
+      {% include "reperes.njk" %}
     </div>
     <div class="grande">{% photo a.photo, a.photo_texte, "(max-width:900px) 100vw, 58vw", { priority: true } %}</div>
     <div class="petite">{% photo a.photo_2, a.photo_2_texte, "(max-width:900px) 50vw, 29vw", { widths: [500, 900] } %}</div>
@@ -33,16 +34,16 @@ eleventyComputed:
   </ol>
 </div></section>
 
-{%- ifAsync realisations.photos.length %}
+{%- ifAsync vitrine.visible %}
 <section><div class="w">
   <div class="intro"><h2>{{ a.realisations_titre }}</h2><p>{{ a.realisations_texte }} <a href="realisations.html">Toutes les réalisations</a></p></div>
-{%- set photos = realisations.photos | debut(3) %}
+{%- set photos = vitrine.photos | debut(3) %}
 {% include "galerie.njk" %}
 </div></section>
 {%- endif %}
 
 <section class="equipe"><div class="w deux">
-  <div class="cadre">{% photo a.equipe_photo, a.equipe_photo_texte, "(max-width:900px) 100vw, 600px", { widths: [600, 1100] } %}</div>
+  <figure class="cadre">{% photo a.equipe_photo, a.equipe_photo_texte, "(max-width:900px) 100vw, 600px", { widths: [600, 1100] } %}{% if a.equipe_illustration %}<figcaption>Photo d'illustration</figcaption>{% endif %}</figure>
   <div>
     <h2>{{ a.equipe_titre }}</h2>
     <p>{{ a.equipe_texte }}</p>
@@ -62,6 +63,13 @@ eleventyComputed:
 {%- endif %}
 
 <section class="pale"><div class="w deux">
-  <div><h2>{{ devis.zone_titre }}</h2><p>{{ devis.zone_texte }}</p></div>
-  <ul class="communes">{% for c in r.zones %}<li>{{ c }}</li>{% endfor %}</ul>
+  <div><h2>{{ devis.zone_titre }}</h2><p>{{ devis.zone_texte }}</p><p><a href="zone-intervention.html">Voir toute la zone d'intervention</a></p></div>
+  <ul class="communes">{% for c in zone.groupes[0].communes | debut(6) %}<li>{{ c }}</li>{% endfor %}{% for c in zone.groupes[1].communes | debut(3) %}<li>{{ c }}</li>{% endfor %}{% for c in r.zones %}<li>{{ c }}</li>{% endfor %}</ul>
 </div></section>
+
+{%- if collections.conseils.length %}
+<section><div class="w">
+  <div class="intro"><h2>{{ a.conseils_titre }}</h2><p>{{ a.conseils_texte }} <a href="conseils.html">Tous les conseils</a></p></div>
+  {% set articles = collections.conseils | trier | debut(3) %}{% include "articles.njk" %}
+</div></section>
+{%- endif %}

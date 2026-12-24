@@ -1,0 +1,14 @@
+---
+layout: base.njk
+---
+<section class="tete"><div class="w"><p class="fil"><a href="./">Accueil</a>{% if vitrine.visible %} › <a href="realisations.html">Réalisations</a>{% endif %}</p><h1>{{ titre }}</h1><p>{{ resume }}</p></div></section>
+<section><div class="w"><div class="etroit prose">{{ content | safe }}</div>
+<div class="galerie">
+{%- asyncEach p in photos %}
+  <figure>{% photo p.image, p.description, "(max-width:700px) 100vw, 400px", { widths: [500, 900, 1400] } %}{% if lieu %}<figcaption>{{ lieu }}</figcaption>{% endif %}</figure>
+{%- endeach %}
+</div>
+{%- for p in collections.prestations %}{% if p.data.nom_court == prestation %}
+<p class="note">Notre prestation : <a href="{{ p.url | replace('/', '') }}">{{ p.data.titre }}</a></p>
+{%- endif %}{% endfor %}
+</div></section>

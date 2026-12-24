@@ -1,11 +1,32 @@
 ---
 layout: base.njk
 ---
-<section class="tete"><div class="w"><p class="fil"><a href="prestations.html">Prestations</a> › {{ nom_court }}</p><h1>{{ titre }}</h1><p>{{ intro }}</p></div></section>
+{%- set r = reglages -%}
+<section class="tete"><div class="w"><p class="fil"><a href="./">Accueil</a> › <a href="prestations.html">Prestations</a> › {{ nom_court }}</p><h1>{{ titre }}</h1><p>{{ intro }}</p></div></section>
 <section><div class="w deux">
-  <div class="prose">{{ content | safe }}</div>
+  <div><div class="prose">{{ content | safe }}</div>
+    <div class="cta"><a class="btn" href="devis.html?travaux={{ nom_court | urlencode }}">{{ r.bouton_devis }}</a><a class="btn trait" href="devis.html?demande=visite&amp;travaux={{ nom_court | urlencode }}">{{ devis.choix_visite }}</a></div></div>
   <div class="colle"><figure class="cadre">{% photo photo, photo_texte, "(max-width:900px) 100vw, 600px", { widths: [600, 1100], priority: true } %}{% if illustration %}<figcaption>Photo d'illustration</figcaption>{% endif %}</figure></div>
 </div></section>
-<section class="pale"><div class="w"><h2 class="petit">Autres prestations</h2>
-  <ul class="communes liens">{% for p in collections.prestations | trier %}{% if p.url != page.url %}<li><a href="{{ p.url | replace('/', '') }}">{{ p.data.nom_court }}</a></li>{% endif %}{% endfor %}</ul>
+{%- set photos = vitrine.photos | deCategorie(nom_court) %}
+{%- ifAsync vitrine.visible and photos.length %}
+<section><div class="w"><h2>Nos chantiers</h2>
+{% include "galerie.njk" %}
+</div></section>
+{%- endif %}
+{%- if faq.length %}
+<section class="pale"><div class="w"><h2>{{ devis.faq_titre }}</h2>
+{% set questions = faq %}{% include "faq.njk" %}
+</div></section>
+{%- endif %}
+{%- set articles = collections.conseils | pourPrestation(nom_court) %}
+{%- if articles.length %}
+<section><div class="w"><h2>À lire avant de vous lancer</h2>
+{% include "articles.njk" %}
+</div></section>
+{%- endif %}
+<section class="pale"><div class="w deux">
+  <div><h2 class="petit">Autres prestations</h2>
+  <ul class="communes liens">{% for p in collections.prestations | trier %}{% if p.url != page.url %}<li><a href="{{ p.url | replace('/', '') }}">{{ p.data.nom_court }}</a></li>{% endif %}{% endfor %}</ul></div>
+  <div><h2 class="petit">{{ devis.zone_titre }}</h2><p>{{ (zone.groupes[0].communes | debut(4)).join(", ") }}, {{ (zone.groupes[1].communes | debut(2)).join(", ") }}, Paris… <a href="zone-intervention.html">Voir la zone d'intervention</a></p></div>
 </div></section>

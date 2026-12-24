@@ -1,8 +1,8 @@
 {
-  "seo_titre": "Demande de devis carrelage et rénovation · AJDSP (94)",
-  "seo_description": "Demandez un devis de carrelage, salle de bain ou finitions dans le 94, le 93, à Paris et une partie du 77. Formulaire en ligne, photos acceptées.",
-  "titre": "Demander un devis",
-  "intro": "Plus votre description est précise, plus le devis sera juste.",
+  "seo_titre": "Devis carrelage et salle de bain, visite sur place · AJDSP (94)",
+  "seo_description": "Demandez un rappel, une visite ou un devis de carrelage, salle de bain ou finitions dans le 94, le 93, à Paris et une partie du 77.",
+  "titre": "Demander un devis ou une visite",
+  "intro": "Un nom, un numéro et une commune suffisent. Le reste peut se dire au téléphone ou sur place.",
   "aide_description": "Pièce concernée, surface approximative, état actuel, matériaux souhaités…",
   "delais": [
     "Dès que possible",
@@ -19,7 +19,11 @@
   "faq": [
     {
       "question": "Que faut-il indiquer pour obtenir un devis ?",
-      "reponse": "Le type de travaux, la surface approximative, la commune et l'état actuel de la pièce. Des photos aident beaucoup. Une visite permet ensuite de confirmer les mesures."
+      "reponse": "Votre nom, un numéro et la commune suffisent pour être rappelé. Le type de travaux, la surface approximative et quelques photos font gagner du temps. Une visite permet ensuite de confirmer les mesures."
+    },
+    {
+      "question": "Comment se passe la visite ?",
+      "reponse": "Nous convenons d'un moment par téléphone. Sur place, nous prenons les mesures, regardons l'état du support et parlons des matériaux. Le devis écrit vient ensuite."
     },
     {
       "question": "Peut-on poser du carrelage sur un ancien carrelage ?",
@@ -39,5 +43,17 @@
     }
   ],
   "merci_titre": "Votre demande est bien partie",
-  "merci_texte": "Merci. Nous lisons votre message et revenons vers vous pour en parler."
+  "merci_texte": "Merci. Nous lisons votre message et vous rappelons au numéro indiqué pour parler du projet et, si besoin, convenir d'une visite.",
+  "demande_titre": "Que souhaitez-vous ?",
+  "choix_rappel": "Être rappelé",
+  "choix_visite": "Convenir d'une visite",
+  "choix_devis": "Recevoir un devis",
+  "moments": [
+    "En semaine, le matin",
+    "En semaine, le midi",
+    "En semaine, l'après-midi",
+    "En semaine, en fin de journée"
+  ],
+  "details_titre": "Ajouter des détails ou des photos (facultatif)",
+  "appel_texte": "Vous préférez appeler ?"
 }

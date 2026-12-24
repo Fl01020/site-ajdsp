@@ -1,0 +1,5 @@
+<ul class="articles">
+{%- for p in articles %}
+  <li><h3><a href="{{ p.url | replace('/', '') }}">{{ p.data.titre }}</a></h3><p>{{ p.data.resume }}</p></li>
+{%- endfor %}
+</ul>

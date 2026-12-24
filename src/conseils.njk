@@ -1,0 +1,12 @@
+---
+layout: base.njk
+permalink: conseils.html
+titre_page: "Conseils"
+eleventyComputed:
+  seo_titre: "{{ conseils.seo_titre }}"
+  seo_description: "{{ conseils.seo_description }}"
+---
+<section class="tete"><div class="w"><h1>{{ conseils.titre }}</h1><p>{{ conseils.intro }}</p></div></section>
+<section><div class="w">
+{% set articles = collections.conseils | trier %}{% include "articles.njk" %}
+</div></section>

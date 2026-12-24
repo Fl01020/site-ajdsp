@@ -28,26 +28,34 @@ module.exports = function (eleventyConfig) {
     [...(list || [])].sort((a, b) => (a.data.ordre || 99) - (b.data.ordre || 99))
   );
   eleventyConfig.addFilter("debut", (list, n) => (list || []).slice(0, n));
-  eleventyConfig.addFilter("illustrees", (list) => (list || []).some((p) => p.illustration));
+  // Photos de chantier de la même catégorie que la prestation ("Carrelage" pour "Carrelage de sol").
+  eleventyConfig.addFilter("deCategorie", (list, nom) => (list || []).filter((p) => p.categorie && nom.includes(p.categorie)));
+  eleventyConfig.addFilter("pourPrestation", (list, nom) => (list || []).filter((p) => p.data.prestation === nom));
 
-  // Données lues par Google : l'entreprise sur l'accueil, la prestation et le fil d'Ariane sur chaque page prestation.
-  eleventyConfig.addFilter("donnees", ({ r, base, nom, ici, titre, resume, prestation }) => {
-    const id = base ? base + "/#entreprise" : undefined;
+  // Données lues par Google : l'entreprise sur chaque page, plus la prestation, l'article et le fil d'Ariane.
+  eleventyConfig.addFilter("donnees", ({ r, base, nom, ici, type, titre, resume, court, date, zone, prestations }) => {
+    const adresse = (u) => (base ? `${base}/${u}` : undefined);
+    const lien = adresse(ici === "index.html" ? "" : ici);
+    const ref = { "@id": (base || "") + "/#entreprise" };
+    const communes = (zone.groupes || []).flatMap((g) => g.communes || []);
     const entreprise = {
-      "@type": "HomeAndConstructionBusiness", "@id": id, name: nom, legalName: r.raison_sociale, description: r.metier,
-      url: base || undefined, image: base ? base + "/img/partage.jpg" : undefined,
+      "@type": "HomeAndConstructionBusiness", ...ref, name: nom, legalName: r.raison_sociale, description: r.metier,
+      url: adresse(""), image: adresse("img/partage.jpg"),
       telephone: r.telephone ? "+33" + r.telephone.replace(/\D/g, "").slice(1) : undefined,
       email: r.email_devis || undefined, vatID: r.tva || undefined,
       address: { "@type": "PostalAddress", streetAddress: r.afficher_adresse ? r.adresse : undefined, postalCode: r.code_postal, addressLocality: r.ville, addressRegion: "Île-de-France", addressCountry: "FR" },
-      areaServed: (r.zones || []).map((z) => ({ "@type": "AdministrativeArea", name: z.replace(/ \(.*/, "") })),
+      areaServed: [...(r.zones || []).filter((z) => !/en partie/.test(z)).map((z) => ({ "@type": "AdministrativeArea", name: z.replace(/ \(.*/, "") })), ...communes.map((c) => ({ "@type": "City", name: c }))],
+      hasOfferCatalog: { "@type": "OfferCatalog", name: "Prestations", itemListElement: (prestations || []).map((p) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p.data.nom_court, url: adresse(p.url.replace("/", "")) } })) },
       sameAs: [r.instagram, r.facebook, r.google].filter(Boolean),
     };
-    const graphe = [];
-    if (ici === "index.html") graphe.push(entreprise);
-    else if (prestation) graphe.push(
-      { "@type": "Service", name: titre, description: resume, areaServed: entreprise.areaServed, provider: id ? { "@id": id } : { "@type": "HomeAndConstructionBusiness", name: nom } },
-      { "@type": "BreadcrumbList", itemListElement: [["Prestations", "prestations.html"], [prestation, ici]].map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: base ? `${base}/${u}` : undefined })) });
-    else graphe.push({ "@type": "WebPage", name: nom, description: resume });
+    const graphe = [entreprise];
+    if (ici === "index.html") graphe.push({ "@type": "WebSite", name: nom, url: adresse(""), inLanguage: "fr", publisher: ref });
+    if (type === "prestation") graphe.push({ "@type": "Service", name: titre, serviceType: court, description: resume, url: lien, areaServed: entreprise.areaServed, provider: ref });
+    if (type === "conseil") graphe.push({ "@type": "Article", headline: titre, description: resume, url: lien, inLanguage: "fr", datePublished: new Date(date).toISOString().slice(0, 10), image: adresse("img/partage.jpg"), author: ref, publisher: ref });
+    if (ici !== "index.html") {
+      const parent = { prestation: ["Prestations", "prestations.html"], conseil: ["Conseils", "conseils.html"], chantier: ["Réalisations", "realisations.html"] }[type];
+      graphe.push({ "@type": "BreadcrumbList", itemListElement: [["Accueil", ""], ...(parent ? [parent] : []), [court || titre, ici]].map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: adresse(u) })) });
+    }
     return JSON.stringify({ "@context": "https://schema.org", "@graph": graphe }).replace(/</g, "\\u003c");
   });
 

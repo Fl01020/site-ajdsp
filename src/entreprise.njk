@@ -1,5 +1,6 @@
 ---
 layout: base.njk
+titre_page: "L'entreprise"
 permalink: entreprise.html
 eleventyComputed:
   seo_titre: "{{ entreprise.seo_titre }}"
@@ -14,7 +15,7 @@ eleventyComputed:
     <dl class="fiche">{% for x in e.infos %}<div><dt>{{ x.libelle }}</dt><dd>{{ x.texte }}</dd></div>{% endfor %}{% if reglages.assurance %}<div><dt>Assurance</dt><dd>{{ reglages.assurance }}</dd></div>{% endif %}</dl>
   </div>
   <div>
-    <div class="cadre">{% photo e.photo, e.photo_texte, "(max-width:900px) 100vw, 600px", { widths: [600, 1100] } %}</div>
+    <figure class="cadre">{% photo e.photo, e.photo_texte, "(max-width:900px) 100vw, 600px", { widths: [600, 1100] } %}{% if e.illustration %}<figcaption>Photo d'illustration</figcaption>{% endif %}</figure>
   </div>
 </div></section>
 <section class="pale"><div class="w">

@@ -40,13 +40,13 @@ function ligne($nom, $max) { return str_replace("\n", ' ', champ($nom, $max)); }
 $nom = ligne('nom', 100); $tel = ligne('telephone', 30); $email = ligne('email', 200);
 $commune = ligne('commune', 100); $travaux = ligne('travaux', 100); $delai = ligne('delai', 60);
 $description = champ('description', 5000);
+$demande = ligne('demande', 60) ?: 'Devis'; $moment = ligne('moment', 60);
 
 $manque = [];
 if ($nom === '') $manque[] = 'votre nom';
 if (strlen(preg_replace('/\D/', '', $tel)) < 9) $manque[] = 'un numéro de téléphone valide';
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $manque[] = 'une adresse e-mail valide';
+if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $manque[] = 'une adresse e-mail valide (ou laissez ce champ vide)';
 if ($commune === '') $manque[] = 'la commune du chantier';
-if ($description === '') $manque[] = 'la description des travaux';
 if ($manque) arret('Il manque : ' . implode(', ', $manque) . '.', 422, $c);
 
 // Photos : 3 au plus, 2 Mo chacune. Le navigateur les réduit avant l'envoi.
@@ -72,7 +72,10 @@ foreach (glob(sys_get_temp_dir() . '/devis-*') ?: [] as $ancien) if (@filemtime(
 $envois[] = time();
 @file_put_contents($fichier, implode("\n", $envois), LOCK_EX);
 
-$texte = "Nouvelle demande de devis depuis le site\n\nNom : $nom\nTéléphone : $tel\nE-mail : $email\nCommune : $commune\nTravaux : $travaux\nDélai souhaité : $delai\n\n$description\n\nRépondez à cet e-mail pour écrire directement à la personne.\n";
+$texte = "Nouvelle demande depuis le site\n\n";
+foreach (['Demande' => $demande, 'Nom' => $nom, 'Téléphone' => $tel, 'Quand appeler' => $moment ?: 'Peu importe', 'Commune' => $commune, 'Travaux' => $travaux, 'Délai souhaité' => $delai, 'E-mail' => $email] as $k => $v) if ($v !== '') $texte .= "$k : $v\n";
+if ($description !== '') $texte .= "\n$description\n";
+$texte .= $email !== '' ? "\nRépondez à cet e-mail pour écrire directement à la personne.\n" : "\nPas d'adresse e-mail laissée : rappelez la personne par téléphone.\n";
 $sep = 'devis-' . bin2hex(random_bytes(12));
 $corps = "--$sep\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($texte));
 foreach ($pieces as $p) {
@@ -81,9 +84,9 @@ foreach ($pieces as $p) {
 $corps .= "--$sep--\r\n";
 $b64 = function ($s) { return '=?UTF-8?B?' . base64_encode($s) . '?='; };
 preg_match('/^.{0,30}/u', "$nom, $commune", $court);
-$entetes = implode("\r\n", ['From: ' . $b64('Site ' . $c['nom']) . ' <' . $c['expediteur'] . '>', "Reply-To: $email", 'MIME-Version: 1.0', "Content-Type: multipart/mixed; boundary=\"$sep\""]);
+$entetes = implode("\r\n", array_merge(['From: ' . $b64('Site ' . $c['nom']) . ' <' . $c['expediteur'] . '>'], $email !== '' ? ["Reply-To: $email"] : [], ['MIME-Version: 1.0', "Content-Type: multipart/mixed; boundary=\"$sep\""]));
 
-if (!$c['destinataire'] || !mail($c['destinataire'], $b64('Devis : ' . $court[0]), $corps, $entetes)) {
+if (!$c['destinataire'] || !mail($c['destinataire'], $b64($demande . ' : ' . $court[0]), $corps, $entetes)) {
   error_log('Formulaire de devis : envoi refusé par le serveur');
   arret("Un problème technique a empêché l'envoi.", 500, $c);
 }

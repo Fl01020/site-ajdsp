@@ -1,0 +1,18 @@
+---
+layout: base.njk
+permalink: zone-intervention.html
+titre_page: "Zone d'intervention"
+eleventyComputed:
+  seo_titre: "{{ zone.seo_titre }}"
+  seo_description: "{{ zone.seo_description }}"
+---
+<section class="tete"><div class="w"><h1>{{ zone.titre }}</h1><p>{{ zone.intro }}</p></div></section>
+<section><div class="w secteurs">
+{%- for g in zone.groupes %}
+  <div><h2>{{ g.titre }}</h2><p>{{ g.texte }}</p>{% if g.communes.length %}<ul class="communes">{% for c in g.communes %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}</div>
+{%- endfor %}
+</div></section>
+<section class="pale"><div class="w deux">
+  <div class="prose"><h2>{{ zone.infos_titre }}</h2>{{ zone.infos | safe }}</div>
+  <div><h2 class="petit">Nos prestations</h2><ul class="communes liens">{% for p in collections.prestations | trier %}<li><a href="{{ p.url | replace('/', '') }}">{{ p.data.nom_court }}</a></li>{% endfor %}</ul></div>
+</div></section>

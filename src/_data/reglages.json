@@ -8,6 +8,13 @@
   "email_devis": "",
   "email_expediteur": "",
   "horaires": "",
+  "delai_reponse": "",
+  "devis_gratuit": false,
+  "reperes": [
+    "Équipe de 3 personnes",
+    "Visite et mesures sur place",
+    "Devis écrit et détaillé"
+  ],
   "adresse": "45 B rue du Docteur Bring",
   "afficher_adresse": false,
   "code_postal": "94350",
@@ -19,9 +26,10 @@
     "Seine-et-Marne (77), en partie"
   ],
   "bouton_devis": "Demander un devis",
+  "bouton_rappel": "Être rappelé",
   "bouton_appel": "Appeler",
   "bandeau_titre": "Un projet de carrelage ou de rénovation ?",
-  "bandeau_texte": "Décrivez vos travaux et joignez quelques photos : c'est la meilleure façon de préparer le devis.",
+  "bandeau_texte": "Laissez votre numéro et la commune du chantier. Nous vous rappelons pour en parler et convenir d'une visite.",
   "gerant": "Antonio Pereira",
   "forme_juridique": "EURL au capital de 2 000 €",
   "siret": "904 365 616 00013",

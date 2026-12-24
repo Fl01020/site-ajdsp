@@ -1,15 +1,13 @@
 ---
 layout: base.njk
-permalink: realisations.html
+titre_page: "Réalisations"
 eleventyComputed:
   seo_titre: "{{ realisations.seo_titre }}"
   seo_description: "{{ realisations.seo_description }}"
 ---
-{%- set photos = realisations.photos -%}
+{%- set photos = vitrine.photos -%}
 <section class="tete"><div class="w"><h1>{{ realisations.titre }}</h1><p>{{ realisations.intro }}</p></div></section>
 <section><div class="w">
+{% if collections.chantiers.length %}{% set articles = collections.chantiers | trier %}{% include "articles.njk" %}{% endif %}
 {% include "galerie.njk" %}
-{%- if photos | illustrees and realisations.note_illustration %}
-<p class="note">{{ realisations.note_illustration }}</p>
-{%- endif %}
 </div></section>

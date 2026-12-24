@@ -6,7 +6,7 @@ Site vitrine : carrelage et finitions d'intérieur, Villiers-sur-Marne. Même fo
 - **Version de test :** https://fl01020.github.io/site-ajdsp/, publiée sur GitHub Pages à chaque enregistrement, cachée de Google (`.github/workflows/deploy.yml`). Demande un dépôt public : tant qu'il est privé, cette publication est ignorée.
 - **Site définitif :** onglet *Actions* → *Publier sur OVH* → *Run workflow*. Rien ne part sur OVH tout seul.
 - **Revenir en arrière :** même bouton, en indiquant l'ancienne version (numéro de commit).
-- **Contenus :** `src/_data/*.json` (pages et réglages), `src/prestations/*.md` (une page par prestation), photos dans `src/img/`.
+- **Contenus :** `src/_data/*.json` (pages et réglages), `src/prestations/*.md` (une page par prestation), `src/conseils/*.md` (articles), `src/chantiers/*.md` (une page par vrai chantier), photos dans `src/img/`.
 - **Tester en local :** `npm install` puis `npm start` (http://localhost:8080).
 
 ## À compléter dans Pages CMS → Réglages
@@ -14,7 +14,8 @@ Site vitrine : carrelage et finitions d'intérieur, Villiers-sur-Marne. Même fo
 1. *E-mail qui reçoit les demandes de devis* (obligatoire : sans lui, la publication sur OVH s'arrête).
 2. *Téléphone* : les boutons d'appel apparaissent dès qu'il est rempli.
 3. *Assurance décennale* et *Médiateur de la consommation*.
-4. Les vraies photos de chantier : décocher « Photo d'illustration » pour chacune.
+4. Les vraies photos de chantier : décocher « Photo d'illustration » pour chacune. La page *Réalisations* apparaît seule à partir de 3 vraies photos ou chantiers.
+5. *Délai de réponse* et *Devis gratuit* : seulement si l'entreprise s'y engage.
 
 ## Première mise en ligne sur OVH
 

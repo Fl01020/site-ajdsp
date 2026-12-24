@@ -1,0 +1,50 @@
+{
+  "seo_titre": "Carreleur dans le 94, le 93 et à Paris : zone d'intervention",
+  "seo_description": "AJDSP Bâti Rénov se déplace depuis Villiers-sur-Marne : Champigny, Bry, Noisy-le-Grand, Nogent, Paris et une partie de la Seine-et-Marne.",
+  "titre": "Votre carreleur dans le Val-de-Marne, la Seine-Saint-Denis et à Paris",
+  "intro": "Nous partons de Villiers-sur-Marne. Voici les secteurs où nous nous déplaçons.",
+  "groupes": [
+    {
+      "titre": "Val-de-Marne (94)",
+      "texte": "C'est notre département. Nous sommes installés à Villiers-sur-Marne et nous nous déplaçons dans tout le Val-de-Marne, dont ces communes proches :",
+      "communes": [
+        "Villiers-sur-Marne",
+        "Champigny-sur-Marne",
+        "Bry-sur-Marne",
+        "Le Plessis-Trévise",
+        "Chennevières-sur-Marne",
+        "Ormesson-sur-Marne",
+        "La Queue-en-Brie",
+        "Le Perreux-sur-Marne",
+        "Nogent-sur-Marne",
+        "Joinville-le-Pont",
+        "Saint-Maur-des-Fossés",
+        "Fontenay-sous-Bois"
+      ]
+    },
+    {
+      "titre": "Seine-Saint-Denis (93)",
+      "texte": "Noisy-le-Grand touche Villiers-sur-Marne. Nous intervenons dans tout le département, dont ces communes proches :",
+      "communes": [
+        "Noisy-le-Grand",
+        "Gournay-sur-Marne",
+        "Neuilly-sur-Marne",
+        "Neuilly-Plaisance",
+        "Rosny-sous-Bois",
+        "Montreuil"
+      ]
+    },
+    {
+      "titre": "Paris (75)",
+      "texte": "Nous intervenons dans Paris. Signalez-nous l'étage, l'ascenseur, le stationnement et les horaires de travaux autorisés par l'immeuble : ces points comptent dans l'organisation du chantier.",
+      "communes": []
+    },
+    {
+      "titre": "Seine-et-Marne (77), en partie",
+      "texte": "Nous nous déplaçons dans une partie du département. Indiquez votre commune dans le formulaire : nous vous dirons si nous pouvons venir.",
+      "communes": []
+    }
+  ],
+  "infos_titre": "Appartement, pavillon : ce qui change",
+  "infos": "<p>En appartement, le règlement de copropriété peut encadrer les travaux de sol. Remplacer une moquette ou un parquet par du carrelage modifie souvent le bruit entendu par le voisin du dessous : vérifiez les règles de l'immeuble avant de choisir.</p><p>En pavillon, le premier point à regarder est l'état de la dalle, surtout en rez-de-chaussée ou dans une extension : fissures, humidité, différences de niveau entre les pièces.</p>"
+}
