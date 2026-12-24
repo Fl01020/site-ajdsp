@@ -18,6 +18,8 @@ concurrency:
 
 jobs:
   build:
+    # GitHub Pages est gratuit pour un dépôt public seulement : rien n'est lancé tant que le dépôt est privé.
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +33,7 @@ jobs:
           NOINDEX: "true"
           RACINE: "/site-ajdsp/"
       - run: node outils/verifier.js test
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

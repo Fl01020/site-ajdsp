@@ -3,7 +3,7 @@
 Site vitrine : carrelage et finitions d'intérieur, Villiers-sur-Marne. Même fonctionnement que le site du Cabinet de Lamballe (Eleventy + Pages CMS + OVH).
 
 - **Modifier les textes et photos :** https://app.pagescms.org → dépôt `site-ajdsp`.
-- **Version de test :** publiée sur GitHub Pages à chaque enregistrement, cachée de Google (`.github/workflows/deploy.yml`). Demande un dépôt public, ou un abonnement GitHub payant si le dépôt est privé.
+- **Version de test :** publiée sur GitHub Pages à chaque enregistrement, cachée de Google (`.github/workflows/deploy.yml`). Demande un dépôt public : tant qu'il est privé, cette publication est ignorée.
 - **Site définitif :** onglet *Actions* → *Publier sur OVH* → *Run workflow*. Rien ne part sur OVH tout seul.
 - **Revenir en arrière :** même bouton, en indiquant l'ancienne version (numéro de commit).
 - **Contenus :** `src/_data/*.json` (pages et réglages), `src/prestations/*.md` (une page par prestation), photos dans `src/img/`.
