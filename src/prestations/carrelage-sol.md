@@ -8,7 +8,7 @@ photo_texte: "Pièce de vie carrelée ouverte sur le jardin"
 illustration: true
 ordre: 1
 seo_titre: "Pose de carrelage au sol à Villiers-sur-Marne (94) · AJDSP"
-seo_description: "Pose de carrelage au sol dans le 94, le 93, à Paris et une partie du 77 : grand format, imitation bois, carreaux à motifs. Préparation du support, pose, joints. Devis en ligne."
+seo_description: "Pose de carrelage au sol dans le 94, le 93, à Paris et une partie du 77 : grand format, imitation bois, carreaux à motifs. Devis en ligne."
 ---
 <h2>Ce que nous réalisons</h2>
 <ul>

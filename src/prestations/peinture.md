@@ -8,7 +8,7 @@ photo_texte: "Rouleau appliquant une peinture claire sur un mur"
 illustration: true
 ordre: 4
 seo_titre: "Peinture intérieure à Villiers-sur-Marne (94) · AJDSP Bâti Rénov"
-seo_description: "Peinture intérieure dans le 94, le 93, à Paris et une partie du 77 : murs, plafonds, boiseries, enduits et préparation des supports. Demandez votre devis en ligne."
+seo_description: "Peinture intérieure dans le 94, le 93, à Paris et une partie du 77 : murs, plafonds, boiseries, préparation des supports. Devis en ligne."
 ---
 <h2>Ce que nous réalisons</h2>
 <ul>

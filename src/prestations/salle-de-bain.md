@@ -8,7 +8,7 @@ photo_texte: "Salle de bain avec bande de mosaïque bleue"
 illustration: true
 ordre: 3
 seo_titre: "Rénovation de salle de bain à Villiers-sur-Marne (94) · AJDSP"
-seo_description: "Rénovation de salle de bain dans le 94, le 93, à Paris et une partie du 77 : douche carrelée, faïence, sol, peinture et finitions. Demandez un devis en ligne."
+seo_description: "Rénovation de salle de bain dans le 94, le 93, à Paris et une partie du 77 : douche carrelée, faïence, sol et finitions. Devis en ligne."
 ---
 <h2>Ce que nous réalisons</h2>
 <ul>

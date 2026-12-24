@@ -8,7 +8,7 @@ photo_texte: "Ossature métallique et plaques de plâtre sur un chantier"
 illustration: true
 ordre: 5
 seo_titre: "Cloisons et plafonds à Villiers-sur-Marne (94) · AJDSP Bâti Rénov"
-seo_description: "Pose de cloisons en plaques de plâtre, plafonds, bandes et enduits dans le 94, le 93, à Paris et une partie du 77. Finitions prêtes à peindre. Devis en ligne."
+seo_description: "Cloisons en plaques de plâtre, plafonds, bandes et enduits dans le 94, le 93, à Paris et une partie du 77. Devis en ligne."
 ---
 <h2>Ce que nous réalisons</h2>
 <ul>

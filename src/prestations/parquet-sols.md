@@ -8,7 +8,7 @@ photo_texte: "Grande pièce vide avec parquet clair"
 illustration: true
 ordre: 6
 seo_titre: "Pose de parquet et sols à Villiers-sur-Marne (94) · AJDSP"
-seo_description: "Pose de parquet, stratifié et sol vinyle dans le 94, le 93, à Paris et une partie du 77. Préparation du sol, plinthes et raccords avec le carrelage. Devis en ligne."
+seo_description: "Pose de parquet, stratifié et sol vinyle dans le 94, le 93, à Paris et une partie du 77. Plinthes et raccords soignés. Devis en ligne."
 ---
 <h2>Ce que nous réalisons</h2>
 <ul>
